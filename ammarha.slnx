@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ammarha.API/ammarha.API.csproj" />
+    <Project Path="src/ammarha.Application/ammarha.Application.csproj" />
+    <Project Path="src/ammarha.Domain/ammarha.Domain.csproj" />
+    <Project Path="src/ammarha.Infrastructure/ammarha.Infrastructure.csproj" />
+  </Folder>
+</Solution>
