@@ -1,8 +1,9 @@
-using ammarha.Infrastructure;
 using ammarha.Application;
-using ammarha.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using ammarha.Infrastructure;
 using ammarha.Infrastructure.Extensions;
+using ammarha.Infrastructure.Persistence;
+using ammarha.Infrastructure.SignalR;
+using Microsoft.EntityFrameworkCore;
 
 namespace ammarha.API
 {
@@ -17,10 +18,24 @@ namespace ammarha.API
             builder.Services.ConfigureInfrastructureServices(builder.Configuration);
             builder.Services.ConfigureApplicationServices();
 
+            builder.Services.AddSignalR();
+
             builder.Services.AddControllers();
 
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAll",
+                    policy =>
+                    {
+                        policy.WithOrigins("https://ammarha.vercel.app")
+                              .AllowAnyMethod()
+                              .AllowAnyHeader()
+                              .AllowCredentials();
+                    });
+            });
 
             var app = builder.Build();
 
@@ -43,8 +58,11 @@ namespace ammarha.API
 
             app.UseHttpsRedirection();
 
+            app.UseCors("AllowAll");
+
             app.UseAuthorization();
 
+            app.MapHub<ChatHub>("/chatHub");
 
             app.MapControllers();
 
