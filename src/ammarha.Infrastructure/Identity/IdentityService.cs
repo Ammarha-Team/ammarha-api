@@ -85,7 +85,7 @@ namespace ammarha.Infrastructure.Identity
                 await _unitOfWork.TechnicianRepository.AddAsync(technician);
             }
             await _unitOfWork.SaveAsync();
-            await _userManager.AddToRoleAsync(user, UserRole.Technician.ToString());
+            await _userManager.AddToRoleAsync(user, role);
 
             var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
 
@@ -248,6 +248,7 @@ namespace ammarha.Infrastructure.Identity
             {
                 Id = user.Id,
                 Email = user.Email,
+                FullName = user.FullName,
                 Token = accessToken,
                 Roles = roles.ToList(),
                 IsAuthenticated = true,
@@ -320,6 +321,7 @@ namespace ammarha.Infrastructure.Identity
                 Token = jwtToken,
                 //ExpiresOn = jwtToken.ValidTo,
                 Email = user.Email,
+                FullName = user.FullName,
                 Roles = roles.ToList(),
                 IsAuthenticated = true,
                 RefreshToken = newPlainToken,

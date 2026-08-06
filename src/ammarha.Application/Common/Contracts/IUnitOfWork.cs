@@ -9,6 +9,8 @@ namespace ammarha.Application.Common.Contracts
         IRepository<ServiceCategory> ServiceCategoryRepository { get; }
         IRepository<Address> AddressRepository { get; }
         IRepository<ServiceRequest> ServiceRequestRepository { get; }
+        IConversationRepository ConversationRepository { get; }
+        IMessageRepository MessageRepository { get; }
 
         Task SaveAsync();
     }
