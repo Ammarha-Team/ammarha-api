@@ -1,4 +1,5 @@
 using ammarha.API.Common.Extensions;
+using ammarha.API.DTOs.ServiceRequests;
 using ammarha.Application.Features.ServiceRequests.Commands.CreateServiceRequest;
 using ammarha.Application.Features.ServiceRequests.Queries.GetAvailableServiceRequests;
 using ammarha.Application.Features.ServiceRequests.Queries.GetMyServiceRequests;
@@ -95,16 +96,5 @@ namespace ammarha.API.Controllers
             var result = await _mediator.Send(command);
             return result.ToApiResponse();
         }
-    }
-
-    public class CreateServiceRequestRequest
-    {
-        public Guid ServiceCategoryId { get; set; }
-        public string ProblemDescription { get; set; } = string.Empty;
-        public Guid AddressId { get; set; }
-        public DateOnly PreferredDate { get; set; }
-        public TimeOnly PreferredTime { get; set; }
-        public RequestType RequestType { get; set; }
-        public List<IFormFile>? Images { get; set; }
     }
 }
