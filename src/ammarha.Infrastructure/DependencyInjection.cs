@@ -1,4 +1,4 @@
-﻿using ammarha.Application.Common.Contracts;
+using ammarha.Application.Common.Contracts;
 using ammarha.Application.Common.Interfaces;
 using ammarha.Infrastructure.Authentication;
 using ammarha.Infrastructure.Identity;
@@ -20,6 +20,11 @@ namespace ammarha.Infrastructure
     {
         public static IServiceCollection ConfigureInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
         {
+            services.AddHttpContextAccessor();
+            services.Configure<CloudinarySettings>(configuration.GetSection(CloudinarySettings.SectionName));
+            services.AddScoped<ICurrentUserService, CurrentUserService>();
+            services.AddScoped<IImageStorageService, CloudinaryImageStorageService>();
+
             services.Configure<EmailSettings>(configuration.GetSection(EmailSettings.SectionName));
             services.AddTransient<IEmailService, EmailService>();
 
