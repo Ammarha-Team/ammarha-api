@@ -1,4 +1,4 @@
-﻿using ammarha.Domain.Entities;
+using ammarha.Domain.Entities;
 using ammarha.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +14,10 @@ namespace ammarha.Infrastructure.Persistence
 
         public DbSet<Profession> Professions => Set<Profession>();
         public DbSet<Technician> Technicians => Set<Technician>();
+        public DbSet<ServiceCategory> ServiceCategories => Set<ServiceCategory>();
+        public DbSet<Address> Addresses => Set<Address>();
+        public DbSet<ServiceRequest> ServiceRequests => Set<ServiceRequest>();
+        public DbSet<ServiceRequestImage> ServiceRequestImages => Set<ServiceRequestImage>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

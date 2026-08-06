@@ -1,4 +1,4 @@
-﻿using ammarha.Application.Common.Contracts;
+using ammarha.Application.Common.Contracts;
 using ammarha.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -45,6 +45,11 @@ namespace ammarha.Infrastructure.Repositories
         public async Task UpdateAsync(T entity)
         {
             _dbContext.Entry(entity).State = EntityState.Modified;
+        }
+
+        public IQueryable<T> AsQueryable()
+        {
+            return _dbContext.Set<T>();
         }
     }
 }
