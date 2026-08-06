@@ -1,5 +1,7 @@
 using ammarha.API.Common.Extensions;
+using ammarha.API.DTOs.ServiceRequests;
 using ammarha.Application.Features.ServiceRequests.Commands.CreateServiceRequest;
+using ammarha.Application.Features.ServiceRequests.Queries.GetAvailableServiceRequests;
 using ammarha.Application.Features.ServiceRequests.Queries.GetMyServiceRequests;
 using ammarha.Application.Features.ServiceRequests.Queries.GetServiceRequestDetails;
 using ammarha.Domain.Enums;
@@ -16,7 +18,7 @@ namespace ammarha.API.Controllers
 {
     [Route("api/service-requests")]
     [ApiController]
-    [Authorize(Roles = "Client")]
+    [Authorize]
     public class ServiceRequestsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -27,6 +29,7 @@ namespace ammarha.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Client")]
         public async Task<IActionResult> GetMyServiceRequests([FromQuery] ServiceRequestStatus? status, [FromQuery] string? search)
         {
             var result = await _mediator.Send(new GetMyServiceRequestsQuery(status, search));
@@ -34,13 +37,31 @@ namespace ammarha.API.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "Client")]
         public async Task<IActionResult> GetServiceRequestDetails(Guid id)
         {
             var result = await _mediator.Send(new GetServiceRequestDetailsQuery(id));
             return result.ToApiResponse();
         }
 
+        [HttpGet("available")]
+        [Authorize(Roles = "Technician")]
+        public async Task<IActionResult> GetAvailableServiceRequests([FromQuery] Guid? categoryId, [FromQuery] string? search)
+        {
+            var result = await _mediator.Send(new GetAvailableServiceRequestsQuery(categoryId, search));
+            return result.ToApiResponse();
+        }
+
+        [HttpGet("available/{id}")]
+        [Authorize(Roles = "Technician")]
+        public async Task<IActionResult> GetAvailableServiceRequestDetails(Guid id)
+        {
+            var result = await _mediator.Send(new GetAvailableServiceRequestDetailsQuery(id));
+            return result.ToApiResponse();
+        }
+
         [HttpPost]
+        [Authorize(Roles = "Client")]
         public async Task<IActionResult> CreateServiceRequest([FromForm] CreateServiceRequestRequest request)
         {
             var imagesDto = new List<FileDto>();
@@ -75,16 +96,5 @@ namespace ammarha.API.Controllers
             var result = await _mediator.Send(command);
             return result.ToApiResponse();
         }
-    }
-
-    public class CreateServiceRequestRequest
-    {
-        public Guid ServiceCategoryId { get; set; }
-        public string ProblemDescription { get; set; } = string.Empty;
-        public Guid AddressId { get; set; }
-        public DateOnly PreferredDate { get; set; }
-        public TimeOnly PreferredTime { get; set; }
-        public RequestType RequestType { get; set; }
-        public List<IFormFile>? Images { get; set; }
     }
 }
