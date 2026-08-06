@@ -47,6 +47,7 @@ namespace ammarha.Application.Features.ServiceRequests.Queries.GetServiceRequest
                     Latitude = x.Address.Latitude,
                     Longitude = x.Address.Longitude,
                     Images = x.Images.OrderBy(img => img.CreatedAt).Select(img => img.ImageUrl).ToList(),
+                    RequestType = x.RequestType,
                     CreatedAt = x.CreatedAt
                 })
                 .FirstOrDefault();

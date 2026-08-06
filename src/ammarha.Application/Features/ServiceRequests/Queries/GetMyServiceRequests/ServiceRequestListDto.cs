@@ -11,6 +11,7 @@ namespace ammarha.Application.Features.ServiceRequests.Queries.GetMyServiceReque
         public DateOnly PreferredDate { get; set; }
         public TimeOnly PreferredTime { get; set; }
         public DateTime CreatedAt { get; set; }
+        public ammarha.Domain.Enums.RequestType RequestType { get; set; }
         public string? ThumbnailImage { get; set; }
     }
 }

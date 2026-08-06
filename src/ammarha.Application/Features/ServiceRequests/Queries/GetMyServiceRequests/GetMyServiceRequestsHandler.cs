@@ -60,6 +60,7 @@ namespace ammarha.Application.Features.ServiceRequests.Queries.GetMyServiceReque
                     PreferredDate = x.PreferredDate,
                     PreferredTime = x.PreferredTime,
                     CreatedAt = x.CreatedAt,
+                    RequestType = x.RequestType,
                     ThumbnailImage = x.Images.OrderBy(img => img.CreatedAt).Select(img => img.ImageUrl).FirstOrDefault()
                 })
                 .ToList();
