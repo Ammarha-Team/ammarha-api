@@ -14,6 +14,12 @@ namespace ammarha.Domain.Entities
 
         public string? Content { get; set; }
 
+        public string? FilePath { get; set; }
+
+        public string? FileName { get; set; }
+
+        public string? FileType { get; set; }
+
         public bool IsSeen { get; set; }
 
         public DateTime? SeenAt { get; set; }
