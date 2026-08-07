@@ -30,7 +30,7 @@ namespace ammarha.API
                 options.AddPolicy("AllowAll",
                     policy =>
                     {
-                        policy.WithOrigins("https://ammarha.vercel.app")
+                        policy.WithOrigins("https://localhost:7197")
                               .AllowAnyMethod()
                               .AllowAnyHeader()
                               .AllowCredentials();

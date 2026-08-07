@@ -4,5 +4,12 @@ using MediatR;
 
 namespace ammarha.Application.Features.Chat.Commands.SendMessage
 {
-    public record SendMessageCommand(string SenderId, string ReceiverId, string Content) : IRequest<Result<MessageDto>>;
+    public record SendMessageCommand(
+        string SenderId,
+        string ReceiverId,
+        string? Content,
+        string? FilePath,
+        string? FileName,
+        string? FileType
+        ) : IRequest<Result<MessageDto>>;
 }

@@ -19,8 +19,13 @@ namespace ammarha.Application.Features.Chat.Commands.SendMessage
         }
         public async Task<Result<MessageDto>> Handle(SendMessageCommand request, CancellationToken cancellationToken)
         {
-            if (string.IsNullOrWhiteSpace(request.Content))
-                return Result<MessageDto>.Failure(new List<Error> { new Error("Content", "Message can't be empty.", ErrorType.Validation) });
+            if (string.IsNullOrWhiteSpace(request.Content) && string.IsNullOrWhiteSpace(request.FilePath))
+            {
+                return Result<MessageDto>.Failure(new List<Error>
+                {
+                    new Error("Message", "Message can't be empty.", ErrorType.Validation)
+                });
+            }
 
             var sender = await _currentUserService.GetUserByIdAsync(request.SenderId);
 
@@ -56,16 +61,22 @@ namespace ammarha.Application.Features.Chat.Commands.SendMessage
             var message = new Message
             {
                 ConversationId = conversation.Id,
+
                 SenderId = request.SenderId,
                 ReceiverId = request.ReceiverId,
-                Content = request.Content.Trim(),
+
+                Content = request.Content?.Trim(),
+
+                FilePath = request.FilePath,
+                FileName = request.FileName,
+                FileType = request.FileType,
+
                 IsSeen = false,
+
                 CreatedAt = DateTime.UtcNow
             };
 
-            await _unitOfWork
-                .MessageRepository
-                .AddAsync(message);
+            await _unitOfWork.MessageRepository.AddAsync(message);
 
             await _unitOfWork.SaveAsync();
 
@@ -74,7 +85,13 @@ namespace ammarha.Application.Features.Chat.Commands.SendMessage
                 Id = message.Id,
                 SenderId = message.SenderId,
                 ReceiverId = message.ReceiverId,
+
                 Content = message.Content,
+
+                FilePath = message.FilePath,
+                FileName = message.FileName,
+                FileType = message.FileType,
+
                 CreatedAt = message.CreatedAt,
                 IsSeen = false
             });

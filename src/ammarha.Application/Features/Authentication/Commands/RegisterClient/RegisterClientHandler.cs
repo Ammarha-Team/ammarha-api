@@ -1,4 +1,5 @@
 ﻿using ammarha.Application.Common.Interfaces;
+using ammarha.Application.Common.Models;
 using ammarha.Application.Common.Results;
 using ammarha.Domain.Enums;
 using MediatR;
@@ -15,7 +16,14 @@ namespace ammarha.Application.Features.Authentication.Commands.RegisterClient
         }
         public async Task<Result<string>> Handle(RegisterClientCommand request, CancellationToken cancellationToken)
         {
-            return await _identityService.RegisterAsync(request, UserRole.Client.ToString());
+            var clientRequest = new RegistrationRequest
+            {
+                FullName = request.FullName,
+                Email = request.Email,
+                Password = request.Password,
+                ConfirmPassword = request.ConfirmPassword
+            };
+            return await _identityService.RegisterAsync(clientRequest, UserRole.Client.ToString());
         }
     }
 }

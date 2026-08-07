@@ -2,6 +2,7 @@
 using ammarha.Domain.Entities;
 using ammarha.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using SendGrid.Helpers.Mail;
 
 namespace ammarha.Infrastructure.Repositories
 {
@@ -15,6 +16,21 @@ namespace ammarha.Infrastructure.Repositories
         public async Task<List<Message>> GetMessagesAsync(Guid conversationId)
         {
             return await _dbContext.Messages.Where(m => m.ConversationId == conversationId).OrderBy(m => m.CreatedAt).ToListAsync();
+        }
+
+        public async Task<List<Message>> GetUnreadMessagesAsync(Guid conversationId, string receiverId)
+        {
+            return await _dbContext.Messages
+                .Where(x =>
+                    x.ConversationId == conversationId &&
+                    x.ReceiverId == receiverId &&
+                    !x.IsSeen)
+                .ToListAsync();
+        }
+
+        public void UpdateRange(IEnumerable<Message> messages)
+        {
+            _dbContext.Messages.UpdateRange(messages);
         }
     }
 }

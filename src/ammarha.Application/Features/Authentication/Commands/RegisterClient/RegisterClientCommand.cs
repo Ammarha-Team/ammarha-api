@@ -4,5 +4,5 @@ using MediatR;
 
 namespace ammarha.Application.Features.Authentication.Commands.RegisterClient
 {
-    public record RegisterClientCommand : RegistrationRequest, IRequest<Result<string>>;
+    public record RegisterClientCommand : RegisterClientRequest, IRequest<Result<string>>;
 }
