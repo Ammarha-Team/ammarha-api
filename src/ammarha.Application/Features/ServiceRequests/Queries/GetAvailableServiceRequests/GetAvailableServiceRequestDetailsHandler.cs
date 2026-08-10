@@ -16,11 +16,13 @@ namespace ammarha.Application.Features.ServiceRequests.Queries.GetAvailableServi
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IIdentityService _identityService;
 
-        public GetAvailableServiceRequestDetailsHandler(IUnitOfWork unitOfWork, ICurrentUserService currentUserService)
+        public GetAvailableServiceRequestDetailsHandler(IUnitOfWork unitOfWork, ICurrentUserService currentUserService, IIdentityService identityService)
         {
             _unitOfWork = unitOfWork;
             _currentUserService = currentUserService;
+            _identityService = identityService;
         }
 
         public async Task<Result<AvailableServiceRequestDetailsDto>> Handle(GetAvailableServiceRequestDetailsQuery request, CancellationToken cancellationToken)
@@ -34,11 +36,12 @@ namespace ammarha.Application.Features.ServiceRequests.Queries.GetAvailableServi
                 });
             }
 
-            var details = _unitOfWork.ServiceRequestRepository.AsQueryable()
+            var serviceRequest = _unitOfWork.ServiceRequestRepository.AsQueryable()
                 .Where(x => x.Id == request.Id && x.RequestType == RequestType.Public && x.Status == ServiceRequestStatus.PendingOffers)
-                .Select(x => new AvailableServiceRequestDetailsDto
+                .Select(x => new
                 {
                     RequestId = x.Id,
+                    ClientId = x.ClientId,
                     CategoryName = x.ServiceCategory.Name,
                     ProblemDescription = x.ProblemDescription,
                     PreferredDate = x.PreferredDate,
@@ -51,13 +54,33 @@ namespace ammarha.Application.Features.ServiceRequests.Queries.GetAvailableServi
                 })
                 .FirstOrDefault();
 
-            if (details == null)
+            if (serviceRequest == null)
             {
                 return Result<AvailableServiceRequestDetailsDto>.Failure(new List<Error>
                 {
                     new Error("NotFound", "Available service request was not found.", ErrorType.NotFound)
                 });
             }
+
+            var (clientName, clientProfilePicture) = await _identityService.GetUserDetailsAsync(serviceRequest.ClientId);
+            var offersCount = _unitOfWork.OfferRepository.AsQueryable().Count(o => o.ServiceRequestId == request.Id);
+
+            var details = new AvailableServiceRequestDetailsDto
+            {
+                RequestId = serviceRequest.RequestId,
+                CategoryName = serviceRequest.CategoryName,
+                ProblemDescription = serviceRequest.ProblemDescription,
+                PreferredDate = serviceRequest.PreferredDate,
+                PreferredTime = serviceRequest.PreferredTime,
+                Address = serviceRequest.Address,
+                Latitude = serviceRequest.Latitude,
+                Longitude = serviceRequest.Longitude,
+                Images = serviceRequest.Images,
+                ClientName = clientName,
+                ClientProfilePicture = clientProfilePicture,
+                OffersCount = offersCount,
+                CreatedAt = serviceRequest.CreatedAt
+            };
 
             return Result<AvailableServiceRequestDetailsDto>.Success(details);
         }

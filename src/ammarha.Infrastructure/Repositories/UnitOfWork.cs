@@ -15,6 +15,7 @@ namespace ammarha.Infrastructure.Repositories
         private IRepository<ServiceRequest>? _serviceRequestRepository;
         private IConversationRepository? _conversationRepository;
         private IMessageRepository? _messageRepository;
+        private IRepository<Offer>? _offerRepository;
 
         public UnitOfWork(AmmarhaDbContext context)
         {
@@ -28,6 +29,7 @@ namespace ammarha.Infrastructure.Repositories
         public IRepository<ServiceRequest> ServiceRequestRepository => _serviceRequestRepository ??= new Repository<ServiceRequest>(_context);
         public IConversationRepository ConversationRepository => _conversationRepository ??= new ConversationRepository(_context);
         public IMessageRepository MessageRepository => _messageRepository ??= new MessageRepository(_context);
+        public IRepository<Offer> OfferRepository => _offerRepository ??= new Repository<Offer>(_context);
 
         public void Dispose()
         {

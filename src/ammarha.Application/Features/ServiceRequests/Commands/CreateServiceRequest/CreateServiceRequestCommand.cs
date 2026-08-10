@@ -9,7 +9,6 @@ namespace ammarha.Application.Features.ServiceRequests.Commands.CreateServiceReq
     public record CreateServiceRequestCommand(
         Guid ServiceCategoryId,
         string ProblemDescription,
-        Guid AddressId,
         DateOnly PreferredDate,
         TimeOnly PreferredTime,
         RequestType RequestType,

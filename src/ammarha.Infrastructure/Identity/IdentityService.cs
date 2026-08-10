@@ -1,4 +1,4 @@
-﻿using ammarha.Application.Common.Contracts;
+using ammarha.Application.Common.Contracts;
 using ammarha.Application.Common.Interfaces;
 using ammarha.Application.Common.Models;
 using ammarha.Application.Common.Results;
@@ -589,6 +589,13 @@ namespace ammarha.Infrastructure.Identity
 
             using var sha256 = SHA256.Create();
             return Convert.ToBase64String(sha256.ComputeHash(Encoding.UTF8.GetBytes(rawData)));
+        }
+
+        public async Task<(string FullName, string? ProfilePictureUrl)> GetUserDetailsAsync(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null) return (string.Empty, null);
+            return (user.FullName, user.ProfilePictureUrl);
         }
     }
 }

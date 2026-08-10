@@ -66,24 +66,7 @@ namespace ammarha.Application.Features.ServiceRequests.Commands.CreateServiceReq
                 });
             }
 
-            // 4. Validate that address exists and belongs to the client
-            var address = await _unitOfWork.AddressRepository.GetAsync(request.AddressId);
-            if (address == null)
-            {
-                return Result<Guid>.Failure(new List<Error> 
-                { 
-                    new Error("Address", "Selected address was not found.", ErrorType.NotFound) 
-                });
-            }
-
-            if (address.UserId != clientId)
-            {
-                return Result<Guid>.Failure(new List<Error> 
-                { 
-                    new Error("Address", "Selected address does not belong to the logged-in client.", ErrorType.Forbidden) 
-                });
-            }
-
+           
             // 5. Upload images using the storage service
             var serviceRequestImages = new List<ServiceRequestImage>();
             if (request.Images != null && request.Images.Any())
@@ -112,7 +95,6 @@ namespace ammarha.Application.Features.ServiceRequests.Commands.CreateServiceReq
                 ClientId = clientId,
                 ServiceCategoryId = request.ServiceCategoryId,
                 ProblemDescription = request.ProblemDescription.Trim(),
-                AddressId = request.AddressId,
                 PreferredDate = request.PreferredDate,
                 PreferredTime = request.PreferredTime,
                 RequestType = request.RequestType,

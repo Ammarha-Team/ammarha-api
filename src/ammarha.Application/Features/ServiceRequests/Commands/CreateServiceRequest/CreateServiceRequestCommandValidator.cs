@@ -22,8 +22,6 @@ namespace ammarha.Application.Features.ServiceRequests.Commands.CreateServiceReq
                 .NotEmpty().WithMessage("Problem description is required.")
                 .MaximumLength(2000).WithMessage("Problem description cannot exceed 2000 characters.");
 
-            RuleFor(x => x.AddressId)
-                .NotEmpty().WithMessage("Address is required.");
 
             RuleFor(x => x.PreferredDate)
                 .NotEmpty().WithMessage("Preferred date is required.")

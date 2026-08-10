@@ -11,6 +11,7 @@ namespace ammarha.Application.Common.Contracts
         IRepository<ServiceRequest> ServiceRequestRepository { get; }
         IConversationRepository ConversationRepository { get; }
         IMessageRepository MessageRepository { get; }
+        IRepository<Offer> OfferRepository { get; }
 
         Task SaveAsync();
     }

@@ -1,4 +1,4 @@
-﻿using ammarha.Application.Common.Models;
+using ammarha.Application.Common.Models;
 using ammarha.Application.Common.Results;
 
 namespace ammarha.Application.Common.Interfaces
@@ -14,5 +14,6 @@ namespace ammarha.Application.Common.Interfaces
         Task<Result<string>> ForgotPasswordAsync(string email);
         Task<Result<string>> ResetPasswordAsync(ResetPasswordRequest request);
         Task<Result<AuthResponse>> SignInWithGoogleAsync(GoogleSignInRequest request, string role);
+        Task<(string FullName, string? ProfilePictureUrl)> GetUserDetailsAsync(string userId);
     }
 }
