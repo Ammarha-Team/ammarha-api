@@ -24,6 +24,7 @@ namespace ammarha.Infrastructure
             services.Configure<CloudinarySettings>(configuration.GetSection(CloudinarySettings.SectionName));
             services.AddScoped<ICurrentUserService, CurrentUserService>();
             services.AddScoped<IImageStorageService, CloudinaryImageStorageService>();
+            services.AddScoped<IUserService, UserService>();
 
             services.Configure<EmailSettings>(configuration.GetSection(EmailSettings.SectionName));
             services.AddTransient<IEmailService, EmailService>();

@@ -1,4 +1,6 @@
 ﻿using ammarha.API.Common.Extensions;
+using ammarha.Application.Features.Admin.Commands.ActivateAccount;
+using ammarha.Application.Features.Admin.Commands.SuspendAccount;
 using ammarha.Application.Features.Admin.Queries.GetAllTechnicians;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -20,5 +22,13 @@ namespace ammarha.API.Controllers
         [HttpGet("technicians")]
         public async Task<IActionResult> GetTechnicians([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 7)
             => (await _mediator.Send(new GetTechniciansQuery(pageNumber, pageSize))).ToApiResponse();
+
+        [HttpPut("users/{userId}/activate")]
+        public async Task<IActionResult> ActivateAccount([FromRoute] string userId)
+            => (await _mediator.Send(new ActivateAccountCommand(userId))).ToApiResponse();
+
+        [HttpPut("users/{userId}/suspend")]
+        public async Task<IActionResult> SuspendAccount([FromRoute] string userId)
+            => (await _mediator.Send(new SuspendAccountCommand(userId))).ToApiResponse();
     }
 }
