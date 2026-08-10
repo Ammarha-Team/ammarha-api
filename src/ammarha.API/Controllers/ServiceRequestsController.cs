@@ -86,7 +86,6 @@ namespace ammarha.API.Controllers
             var command = new CreateServiceRequestCommand(
                 request.ServiceCategoryId,
                 request.ProblemDescription,
-                request.AddressId,
                 request.PreferredDate,
                 request.PreferredTime,
                 request.RequestType,

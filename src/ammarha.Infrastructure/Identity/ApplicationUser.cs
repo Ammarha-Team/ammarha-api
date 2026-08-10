@@ -1,4 +1,4 @@
-﻿using ammarha.Domain.Entities;
+using ammarha.Domain.Entities;
 using ammarha.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 
@@ -7,6 +7,7 @@ namespace ammarha.Infrastructure.Identity
     public class ApplicationUser : IdentityUser
     {
         public string FullName { get; set; }
+        public string? ProfilePictureUrl { get; set; }
         public UserRole Role { get; set; }
 
         public List<RefreshToken> RefreshTokens { get; set; } = new();

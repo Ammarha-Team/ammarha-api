@@ -16,6 +16,10 @@ namespace ammarha.Application.Features.ServiceRequests.Queries.GetServiceRequest
         public double Longitude { get; set; }
         public List<string> Images { get; set; } = new List<string>();
         public ammarha.Domain.Enums.RequestType RequestType { get; set; }
+<<<<<<< HEAD
+=======
+        public List<OfferDto> Offers { get; set; } = new List<OfferDto>();
+>>>>>>> develop
         public DateTime CreatedAt { get; set; }
     }
 }

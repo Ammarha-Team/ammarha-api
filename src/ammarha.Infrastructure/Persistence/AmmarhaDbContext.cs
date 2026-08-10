@@ -20,6 +20,7 @@ namespace ammarha.Infrastructure.Persistence
         public DbSet<ServiceRequestImage> ServiceRequestImages => Set<ServiceRequestImage>();
         public DbSet<Conversation> Conversations => Set<Conversation>();
         public DbSet<Message> Messages => Set<Message>();
+        public DbSet<Offer> Offers => Set<Offer>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
