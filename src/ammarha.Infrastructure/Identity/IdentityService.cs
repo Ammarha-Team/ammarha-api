@@ -60,6 +60,7 @@ namespace ammarha.Infrastructure.Identity
                 FullName = request.FullName,
                 Email = request.Email,
                 UserName = request.Email,
+                Location = request.Location,
                 PhoneNumber = request.PhoneNumber,
                 Role = Enum.Parse<UserRole>(role)
             };
@@ -79,7 +80,6 @@ namespace ammarha.Infrastructure.Identity
                 {
                     UserId = user.Id,
                     ProfessionId = request.ProfessionId,
-                    Location = request.Location,
                     YearsOfExperience = request.YearsOfExperience
                 };
                 await _unitOfWork.TechnicianRepository.AddAsync(technician);
@@ -473,6 +473,7 @@ namespace ammarha.Infrastructure.Identity
                     Email = payload.Email,
                     UserName = payload.Email,
                     FullName = $"{payload.GivenName} {payload.FamilyName}",
+                    Location = request.Location,
                     EmailConfirmed = true,
                     Role = Enum.Parse<UserRole>(role)
                 };
@@ -493,7 +494,6 @@ namespace ammarha.Infrastructure.Identity
                     {
                         UserId = user.Id,
                         ProfessionId = request.ProfessionId,
-                        Location = request.Location,
                         YearsOfExperience = request.YearsOfExperience
                     };
                     await _unitOfWork.TechnicianRepository.AddAsync(technician);

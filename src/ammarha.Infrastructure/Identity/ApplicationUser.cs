@@ -15,5 +15,8 @@ namespace ammarha.Infrastructure.Identity
         public DateTime? LastLogin { get; set; }
         public int EmailConfirmationRetryCount { get; set; } = 0;
         public DateTime? LastEmailSentOn { get; set; }
+
+        public string? Location { get; set; }
+        public AccountStatus AccountStatus { get; set; } = AccountStatus.Active;
     }
 }
