@@ -15,9 +15,6 @@ namespace ammarha.Infrastructure.Persistence.Configurations
 
             builder.HasKey(x => x.Id);
 
-            builder.Property(x => x.Location)
-                   .HasMaxLength(200);
-
             builder.Property(x => x.Rating)
                    .HasDefaultValue(0);
 

@@ -157,6 +157,13 @@ namespace ammarha.Infrastructure.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "8e445865-a24d-4543-a6c6-9443d048cdb9",
+                            RoleId = "9f2b7d4a-3c81-4e6a-b1d9-7a4f5c2e8d10"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -551,11 +558,6 @@ namespace ammarha.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Location")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
                     b.Property<Guid>("ProfessionId")
                         .HasColumnType("uniqueidentifier");
 
@@ -589,6 +591,11 @@ namespace ammarha.Infrastructure.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<string>("AccountStatus")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
@@ -613,6 +620,10 @@ namespace ammarha.Infrastructure.Migrations
 
                     b.Property<DateTime?>("LastLogin")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
@@ -664,6 +675,28 @@ namespace ammarha.Infrastructure.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "8e445865-a24d-4543-a6c6-9443d048cdb9",
+                            AccessFailedCount = 0,
+                            AccountStatus = "Active",
+                            ConcurrencyStamp = "04e708e7-57c2-4178-8d50-7cb9e84e0ef9",
+                            Email = "admin@ammarha.com",
+                            EmailConfirmationRetryCount = 0,
+                            EmailConfirmed = true,
+                            FullName = "System Admin",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@AMMARHA.COM",
+                            NormalizedUserName = "ADMIN@AMMARHA.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDtcvSgODBVWd4qsgD3WH1+qXOUcz8Ro4IIYkmm0yzVRIJPWaM9OtsUINQ1TOBHXfg==",
+                            PhoneNumberConfirmed = false,
+                            Role = 3,
+                            SecurityStamp = "2360a538-d5e6-478a-839c-26e56c7e58ec",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@ammarha.com"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
