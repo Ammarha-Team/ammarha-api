@@ -65,7 +65,7 @@ namespace ammarha.API.Controllers
         public async Task<IActionResult> CreateServiceRequest([FromForm] CreateServiceRequestRequest request)
         {
             var imagesDto = new List<FileDto>();
-            if (request.Images != null)
+            if (request.Images is not null)
             {
                 foreach (var file in request.Images)
                 {
@@ -83,12 +83,29 @@ namespace ammarha.API.Controllers
                 }
             }
 
+            CreateAddressDto? newAddress = null;
+
+            if (!request.AddressId.HasValue)
+            {
+                newAddress = new CreateAddressDto(
+                    request.AddressTitle ?? string.Empty,
+                    request.AddressLine ?? string.Empty,
+                    request.City ?? string.Empty,
+                    request.Country ?? string.Empty,
+                    request.Latitude,
+                    request.Longitude,
+                    request.SaveAddress
+                );
+            }
+
             var command = new CreateServiceRequestCommand(
                 request.ServiceCategoryId,
                 request.ProblemDescription,
                 request.PreferredDate,
                 request.PreferredTime,
                 request.RequestType,
+                request.AddressId,
+                newAddress,
                 imagesDto
             );
 

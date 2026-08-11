@@ -12,8 +12,17 @@ namespace ammarha.Domain.Entities
 
         public string ProblemDescription { get; set; } = string.Empty;
 
-        public Guid AddressId { get; set; }
-        public Address Address { get; set; } = null!;
+        // Optional reference to the saved address
+        public Guid? AddressId { get; set; }
+        public Address? Address { get; set; }
+
+        // Location snapshot at the time of request
+        public string AddressLine { get; set; } = string.Empty;
+        public string City { get; set; } = string.Empty;
+        public string Country { get; set; } = string.Empty;
+
+        public double Latitude { get; set; }
+        public double Longitude { get; set; }
 
         public DateOnly PreferredDate { get; set; }
         public TimeOnly PreferredTime { get; set; }
@@ -26,5 +35,7 @@ namespace ammarha.Domain.Entities
         public ServiceRequestStatus Status { get; set; } = ServiceRequestStatus.PendingOffers;
 
         public ICollection<ServiceRequestImage> Images { get; set; } = new List<ServiceRequestImage>();
+
+        public ICollection<Offer> Offers { get; set; } = new List<Offer>();
     }
 }

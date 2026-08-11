@@ -12,6 +12,10 @@ namespace ammarha.Application.Features.ServiceRequests.Commands.CreateServiceReq
         DateOnly PreferredDate,
         TimeOnly PreferredTime,
         RequestType RequestType,
+
+        Guid? AddressId,
+        CreateAddressDto? NewAddress,
+
         List<FileDto>? Images
     ) : IRequest<Result<Guid>>;
 }

@@ -23,7 +23,7 @@ namespace ammarha.Infrastructure.Persistence.Configurations
                    .IsRequired();
 
             builder.HasOne(x => x.ServiceRequest)
-                   .WithMany()
+                   .WithMany(x => x.Offers)
                    .HasForeignKey(x => x.ServiceRequestId)
                    .OnDelete(DeleteBehavior.Cascade);
 
