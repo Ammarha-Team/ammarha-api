@@ -5,11 +5,6 @@ using ammarha.Domain.Entities;
 using ammarha.Domain.Enums;
 using FluentValidation;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace ammarha.Application.Features.ServiceRequests.Commands.CreateServiceRequest
 {
@@ -66,6 +61,61 @@ namespace ammarha.Application.Features.ServiceRequests.Commands.CreateServiceReq
                 });
             }
 
+            Address? savedAddress = null;
+
+            string addressLine;
+            string city;
+            string country;
+            double latitude;
+            double longitude;
+
+            if (request.AddressId.HasValue)
+            {
+                savedAddress = await _unitOfWork.AddressRepository.GetByIdAndUserIdAsync(request.AddressId.Value, clientId);
+                if (savedAddress is null)
+                {
+                    return Result<Guid>.Failure(new List<Error> { new Error("Address", "Selected address was not found.", ErrorType.NotFound) });
+                }
+
+                addressLine = savedAddress.AddressLine;
+                city = savedAddress.City;
+                country = savedAddress.Country;
+                latitude = savedAddress.Latitude;
+                longitude = savedAddress.Longitude;
+            }
+            else
+            {
+                // New address
+                var newAddress = request.NewAddress!;
+
+                addressLine = newAddress.AddressLine.Trim();
+                city = newAddress.City.Trim();
+                country = newAddress.Country.Trim();
+                latitude = newAddress.Latitude!.Value;
+                longitude = newAddress.Longitude!.Value;
+
+                if (newAddress.SaveAddress)
+                {
+                    savedAddress = new Address
+                    {
+                        UserId = clientId,
+
+                        Title = newAddress.Title.Trim(),
+
+                        AddressLine = addressLine,
+                        City = city,
+                        Country = country,
+
+                        Latitude = latitude,
+                        Longitude = longitude,
+
+                        CreatedAt = DateTime.UtcNow
+                    };
+
+                    await _unitOfWork.AddressRepository
+                        .AddAsync(savedAddress);
+                }
+            }
            
             // 5. Upload images using the storage service
             var serviceRequestImages = new List<ServiceRequestImage>();
@@ -94,6 +144,14 @@ namespace ammarha.Application.Features.ServiceRequests.Commands.CreateServiceReq
             {
                 ClientId = clientId,
                 ServiceCategoryId = request.ServiceCategoryId,
+                AddressId = savedAddress?.Id,
+                // Snapshot
+                AddressLine = addressLine,
+                City = city,
+                Country = country,
+                Latitude = latitude,
+                Longitude = longitude,
+
                 ProblemDescription = request.ProblemDescription.Trim(),
                 PreferredDate = request.PreferredDate,
                 PreferredTime = request.PreferredTime,

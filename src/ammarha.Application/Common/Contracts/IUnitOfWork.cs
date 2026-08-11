@@ -7,7 +7,7 @@ namespace ammarha.Application.Common.Contracts
         ITechnicianRepository TechnicianRepository { get; }
         IProfessionRepository ProfessionRepository { get; }
         IRepository<ServiceCategory> ServiceCategoryRepository { get; }
-        IRepository<Address> AddressRepository { get; }
+        IAddressRepository AddressRepository { get; }
         IServiceRequestRepository ServiceRequestRepository { get; }
         IConversationRepository ConversationRepository { get; }
         IMessageRepository MessageRepository { get; }

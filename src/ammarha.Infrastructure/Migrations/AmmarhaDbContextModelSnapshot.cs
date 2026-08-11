@@ -464,18 +464,36 @@ namespace ammarha.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("AddressId")
+                    b.Property<Guid?>("AddressId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AddressLine")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ClientId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("float");
 
                     b.Property<DateOnly>("PreferredDate")
                         .HasColumnType("date");
@@ -755,7 +773,7 @@ namespace ammarha.Infrastructure.Migrations
                     b.HasOne("ammarha.Infrastructure.Identity.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -773,7 +791,7 @@ namespace ammarha.Infrastructure.Migrations
             modelBuilder.Entity("ammarha.Domain.Entities.Offer", b =>
                 {
                     b.HasOne("ammarha.Domain.Entities.ServiceRequest", "ServiceRequest")
-                        .WithMany()
+                        .WithMany("Offers")
                         .HasForeignKey("ServiceRequestId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -794,8 +812,7 @@ namespace ammarha.Infrastructure.Migrations
                     b.HasOne("ammarha.Domain.Entities.Address", "Address")
                         .WithMany()
                         .HasForeignKey("AddressId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("ammarha.Infrastructure.Identity.ApplicationUser", null)
                         .WithMany()
@@ -874,7 +891,7 @@ namespace ammarha.Infrastructure.Migrations
 
                             b1.HasIndex("UserId");
 
-                            b1.ToTable("RefreshToken", (string)null);
+                            b1.ToTable("RefreshToken");
 
                             b1.WithOwner()
                                 .HasForeignKey("UserId");
@@ -891,6 +908,8 @@ namespace ammarha.Infrastructure.Migrations
             modelBuilder.Entity("ammarha.Domain.Entities.ServiceRequest", b =>
                 {
                     b.Navigation("Images");
+
+                    b.Navigation("Offers");
                 });
 #pragma warning restore 612, 618
         }

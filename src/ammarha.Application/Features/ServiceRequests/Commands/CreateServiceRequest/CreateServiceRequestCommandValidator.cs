@@ -47,6 +47,68 @@ namespace ammarha.Application.Features.ServiceRequests.Commands.CreateServiceReq
                         .Must(img => img.Content.Length <= MaxFileSizeInBytes)
                         .WithMessage($"Image size cannot exceed {MaxFileSizeInBytes / (1024 * 1024)}MB.");
                 });
+
+            RuleFor(x => x)
+            .Must(x =>
+                x.AddressId.HasValue ^ x.NewAddress is not null)
+            .WithMessage(
+                "Provide either AddressId or NewAddress, but not both.");
+
+            RuleFor(x => x.AddressId)
+            .NotNull()
+            .When(x => x.NewAddress is null)
+            .WithMessage("Address is required.");
+
+            When(x => x.NewAddress is not null, () =>
+            {
+                RuleFor(x => x.NewAddress!.Title)
+                    .NotEmpty()
+                    .WithMessage("Address title is required.")
+                    .MaximumLength(100)
+                    .WithMessage(
+                        "Address title cannot exceed 100 characters.");
+
+                RuleFor(x => x.NewAddress!.AddressLine)
+                    .NotEmpty()
+                    .WithMessage("Address line is required.")
+                    .MaximumLength(500)
+                    .WithMessage(
+                        "Address line cannot exceed 500 characters.");
+
+                RuleFor(x => x.NewAddress!.City)
+                    .NotEmpty()
+                    .WithMessage("City is required.")
+                    .MaximumLength(100)
+                    .WithMessage(
+                        "City cannot exceed 100 characters.");
+
+                RuleFor(x => x.NewAddress!.Country)
+                    .NotEmpty()
+                    .WithMessage("Country is required.")
+                    .MaximumLength(100)
+                    .WithMessage(
+                        "Country cannot exceed 100 characters.");
+
+                RuleFor(x => x.NewAddress!.Latitude)
+                    .NotNull()
+                    .WithMessage("Latitude is required.")
+                    .InclusiveBetween(-90, 90)
+                    .WithMessage(
+                        "Latitude must be between -90 and 90.");
+
+                RuleFor(x => x.NewAddress!.Longitude)
+                    .NotNull()
+                    .WithMessage("Longitude is required.")
+                    .InclusiveBetween(-180, 180)
+                    .WithMessage(
+                        "Longitude must be between -180 and 180.");
+            });
+
+            RuleFor(x => x)
+                .Must(x =>
+                    (x.AddressId.HasValue && x.NewAddress is null) ||
+                    (!x.AddressId.HasValue && x.NewAddress is not null))
+                .WithMessage("Provide either AddressId or NewAddress, but not both.");
         }
 
         private static bool IsContentTypeAllowed(string contentType)
