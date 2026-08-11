@@ -1,6 +1,7 @@
 ﻿using ammarha.API.Common.Extensions;
 using ammarha.Application.Features.Admin.Commands.ActivateAccount;
 using ammarha.Application.Features.Admin.Commands.SuspendAccount;
+using ammarha.Application.Features.Admin.Queries.GetAllServiceRequests;
 using ammarha.Application.Features.Admin.Queries.GetAllTechnicians;
 using ammarha.Application.Features.Admin.Queries.GetTechnicianDetails;
 using MediatR;
@@ -35,5 +36,9 @@ namespace ammarha.API.Controllers
         [HttpGet("technicians/{id}")]
         public async Task<IActionResult> GetTechnician([FromRoute] Guid id)
             => (await _mediator.Send(new GetTechnicianDetailsQuery(id))).ToApiResponse();
+
+        [HttpGet("service-requests")]
+        public async Task<IActionResult> GetServiceRequests([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 8)
+            => (await _mediator.Send(new GetServiceRequestsQuery(pageNumber, pageSize))).ToApiResponse();
     }
 }

@@ -12,7 +12,7 @@ namespace ammarha.Infrastructure.Repositories
         private readonly IProfessionRepository _professionRepository;
         private IRepository<ServiceCategory>? _serviceCategoryRepository;
         private IRepository<Address>? _addressRepository;
-        private IRepository<ServiceRequest>? _serviceRequestRepository;
+        private IServiceRequestRepository _serviceRequestRepository;
         private IConversationRepository? _conversationRepository;
         private IMessageRepository? _messageRepository;
         private IRepository<Offer>? _offerRepository;
@@ -26,7 +26,7 @@ namespace ammarha.Infrastructure.Repositories
         public IProfessionRepository ProfessionRepository => _professionRepository ?? new ProfessionRepository(_context);
         public IRepository<ServiceCategory> ServiceCategoryRepository => _serviceCategoryRepository ??= new Repository<ServiceCategory>(_context);
         public IRepository<Address> AddressRepository => _addressRepository ??= new Repository<Address>(_context);
-        public IRepository<ServiceRequest> ServiceRequestRepository => _serviceRequestRepository ??= new Repository<ServiceRequest>(_context);
+        public IServiceRequestRepository ServiceRequestRepository => _serviceRequestRepository ??= new ServiceRequestRepository(_context);
         public IConversationRepository ConversationRepository => _conversationRepository ??= new ConversationRepository(_context);
         public IMessageRepository MessageRepository => _messageRepository ??= new MessageRepository(_context);
         public IRepository<Offer> OfferRepository => _offerRepository ??= new Repository<Offer>(_context);

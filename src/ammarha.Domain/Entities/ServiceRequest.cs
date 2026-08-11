@@ -26,5 +26,7 @@ namespace ammarha.Domain.Entities
         public ServiceRequestStatus Status { get; set; } = ServiceRequestStatus.PendingOffers;
 
         public ICollection<ServiceRequestImage> Images { get; set; } = new List<ServiceRequestImage>();
+
+        public ICollection<Offer> Offers { get; set; } = new List<Offer>();
     }
 }

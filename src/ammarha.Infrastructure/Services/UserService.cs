@@ -2,6 +2,7 @@
 using ammarha.Domain.Enums;
 using ammarha.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace ammarha.Infrastructure.Services
 {
@@ -23,6 +24,27 @@ namespace ammarha.Infrastructure.Services
 
             var result = await _userManager.UpdateAsync(user);
             return result.Succeeded;
+        }
+
+        public async Task<Dictionary<string, string>> GetFullNamesAsync(IEnumerable<string> userIds)
+        {
+            var ids = userIds
+                .Where(x => !string.IsNullOrEmpty(x))
+                .Distinct()
+                .ToList();
+
+            var users = await _userManager.Users
+                .Where(x => ids.Contains(x.Id))
+                .Select(x => new
+                {
+                    x.Id,
+                    x.FullName
+                })
+                .ToListAsync();
+
+            return users.ToDictionary(
+                x => x.Id,
+                x => x.FullName);
         }
     }
 }

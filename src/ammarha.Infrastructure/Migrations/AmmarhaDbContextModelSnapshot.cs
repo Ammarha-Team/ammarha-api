@@ -874,7 +874,7 @@ namespace ammarha.Infrastructure.Migrations
 
                             b1.HasIndex("UserId");
 
-                            b1.ToTable("RefreshToken");
+                            b1.ToTable("RefreshToken", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("UserId");
