@@ -21,6 +21,7 @@ namespace ammarha.Application.Features.Authentication.Commands.RegisterClient
                 FullName = request.FullName,
                 Email = request.Email,
                 Password = request.Password,
+                PhoneNumber = request.PhoneNumber,
                 ConfirmPassword = request.ConfirmPassword
             };
             return await _identityService.RegisterAsync(clientRequest, UserRole.Client.ToString());

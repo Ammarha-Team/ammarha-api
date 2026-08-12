@@ -15,10 +15,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Middlewares\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\ammarha.Application\ammarha.Application.csproj" />
     <ProjectReference Include="..\ammarha.Infrastructure\ammarha.Infrastructure.csproj" />
   </ItemGroup>

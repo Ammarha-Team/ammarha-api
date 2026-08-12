@@ -1,3 +1,4 @@
+using ammarha.API.Middlewares;
 using ammarha.Application;
 using ammarha.Infrastructure;
 using ammarha.Infrastructure.Extensions;
@@ -55,6 +56,8 @@ namespace ammarha.API
             app.UseSwagger();
                 app.UseSwaggerUI();
             //}
+
+            app.UseMiddleware<GlobalExceptionMiddleware>();
 
             app.UseHttpsRedirection();
 

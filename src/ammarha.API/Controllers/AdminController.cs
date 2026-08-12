@@ -1,6 +1,7 @@
 ﻿using ammarha.API.Common.Extensions;
 using ammarha.Application.Features.Admin.Commands.ActivateAccount;
 using ammarha.Application.Features.Admin.Commands.SuspendAccount;
+using ammarha.Application.Features.Admin.Queries.GetAllClients;
 using ammarha.Application.Features.Admin.Queries.GetAllServiceRequests;
 using ammarha.Application.Features.Admin.Queries.GetAllTechnicians;
 using ammarha.Application.Features.Admin.Queries.GetTechnicianDetails;
@@ -40,5 +41,9 @@ namespace ammarha.API.Controllers
         [HttpGet("service-requests")]
         public async Task<IActionResult> GetServiceRequests([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 8)
             => (await _mediator.Send(new GetServiceRequestsQuery(pageNumber, pageSize))).ToApiResponse();
+
+        [HttpGet("clients")]
+        public async Task<IActionResult> GetClients([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 6)
+            => (await _mediator.Send(new GetClientsQuery(pageNumber, pageSize))).ToApiResponse();
     }
 }

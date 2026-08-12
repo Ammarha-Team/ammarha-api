@@ -18,5 +18,9 @@ namespace ammarha.Infrastructure.Identity
 
         public string? Location { get; set; }
         public AccountStatus AccountStatus { get; set; } = AccountStatus.Active;
+
+        public DateTime CreatedAt { get; set; }
+
+        public DateTime? UpdatedAt { get; set; }
     }
 }
