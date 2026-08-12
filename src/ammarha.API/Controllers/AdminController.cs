@@ -1,6 +1,7 @@
 ﻿using ammarha.API.Common.Extensions;
 using ammarha.Application.Features.Admin.Commands.ActivateAccount;
 using ammarha.Application.Features.Admin.Commands.SuspendAccount;
+using ammarha.Application.Features.Admin.Queries.GetAdminDashboard;
 using ammarha.Application.Features.Admin.Queries.GetAllClients;
 using ammarha.Application.Features.Admin.Queries.GetAllServiceRequests;
 using ammarha.Application.Features.Admin.Queries.GetAllTechnicians;
@@ -21,6 +22,10 @@ namespace ammarha.API.Controllers
         {
             _mediator = mediator;
         }
+
+        [HttpGet("dashboard")]
+        public async Task<IActionResult> GetDashboard()
+            => (await _mediator.Send(new GetAdminDashboardQuery())).ToApiResponse();
 
         [HttpGet("technicians")]
         public async Task<IActionResult> GetTechnicians([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 7)

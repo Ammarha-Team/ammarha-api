@@ -13,6 +13,7 @@ namespace ammarha.Application.Common.Contracts
         IMessageRepository MessageRepository { get; }
         IRepository<Offer> OfferRepository { get; }
         IClientRepository ClientRepository { get; }
+        IAdminRepository AdminRepository { get; }
 
         Task SaveAsync();
     }

@@ -17,6 +17,7 @@ namespace ammarha.Infrastructure.Repositories
         private IMessageRepository? _messageRepository;
         private IRepository<Offer>? _offerRepository;
         private IClientRepository? _clientRepository;
+        private IAdminRepository? _adminRepository;
 
         public UnitOfWork(AmmarhaDbContext context)
         {
@@ -32,6 +33,7 @@ namespace ammarha.Infrastructure.Repositories
         public IMessageRepository MessageRepository => _messageRepository ??= new MessageRepository(_context);
         public IRepository<Offer> OfferRepository => _offerRepository ??= new Repository<Offer>(_context);
         public IClientRepository ClientRepository => _clientRepository ?? new ClientRepository(_context);
+        public IAdminRepository AdminRepository => _adminRepository ?? new AdminRepository(_context);
 
         public void Dispose()
         {
