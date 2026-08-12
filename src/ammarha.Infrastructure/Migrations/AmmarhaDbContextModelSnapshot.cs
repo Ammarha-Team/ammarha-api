@@ -618,6 +618,9 @@ namespace ammarha.Infrastructure.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -678,6 +681,9 @@ namespace ammarha.Infrastructure.Migrations
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
 
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("UserName")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -701,6 +707,7 @@ namespace ammarha.Infrastructure.Migrations
                             AccessFailedCount = 0,
                             AccountStatus = "Active",
                             ConcurrencyStamp = "04e708e7-57c2-4178-8d50-7cb9e84e0ef9",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "admin@ammarha.com",
                             EmailConfirmationRetryCount = 0,
                             EmailConfirmed = true,

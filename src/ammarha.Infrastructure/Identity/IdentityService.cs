@@ -62,7 +62,8 @@ namespace ammarha.Infrastructure.Identity
                 UserName = request.Email,
                 Location = request.Location,
                 PhoneNumber = request.PhoneNumber,
-                Role = Enum.Parse<UserRole>(role)
+                Role = Enum.Parse<UserRole>(role),
+                CreatedAt = DateTime.UtcNow
             };
             var result = await _userManager.CreateAsync(user, request.Password);
             if (!result.Succeeded)
@@ -475,7 +476,8 @@ namespace ammarha.Infrastructure.Identity
                     FullName = $"{payload.GivenName} {payload.FamilyName}",
                     Location = request.Location,
                     EmailConfirmed = true,
-                    Role = Enum.Parse<UserRole>(role)
+                    Role = Enum.Parse<UserRole>(role),
+                    CreatedAt = DateTime.UtcNow
                 };
 
                 var createResult = await _userManager.CreateAsync(user);
