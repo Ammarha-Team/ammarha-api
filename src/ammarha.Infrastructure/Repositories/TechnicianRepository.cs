@@ -212,5 +212,10 @@ namespace ammarha.Infrastructure.Repositories
                                     .ToList()
                 }).FirstOrDefaultAsync();
         }
+
+        public async Task<Technician?> GetByUserIdAsync(string userId)
+        {
+            return await _context.Technicians.FirstOrDefaultAsync(t => t.UserId == userId);
+        }
     }
 }

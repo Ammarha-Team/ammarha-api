@@ -12,5 +12,6 @@ namespace ammarha.Application.Common.Contracts
         Task<(List<TechnicianListItemDto> Items, int TotalCount)> GetTechniciansAsync(int pageNumber, int pageSize);
         Task<TechnicianDetailsDto?> GetTechnicianDetailsAsync(Guid technicianId);
         Task<TechnicianProfileDto?> GetMyProfileAsync(string userId);
+        Task<Technician?> GetByUserIdAsync(string userId);
     }
 }

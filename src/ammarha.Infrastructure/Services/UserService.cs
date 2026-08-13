@@ -50,15 +50,36 @@ namespace ammarha.Infrastructure.Services
         public async Task<bool> UpdateProfilePictureAsync(string userId, string url)
         {
             var user = await _userManager.FindByIdAsync(userId);
-            if (user == null)
+            if (user is null)
             {
                 return false;
             }
 
             user.ProfilePictureUrl = url;
+            user.UpdatedAt = DateTime.UtcNow;
 
             var result = await _userManager.UpdateAsync(user);
             return result.Succeeded;
+        }
+
+        public async Task<bool> UpdateProfileAsync(string userId, string? fullName, string? phoneNumber, string? location)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user is null)
+                return false;
+
+            if (fullName is not null)
+                user.FullName = fullName;
+
+            if (phoneNumber is not null)
+                user.PhoneNumber = phoneNumber;
+
+            if (location is not null)
+                user.Location = location;
+
+            user.UpdatedAt = DateTime.UtcNow;
+
+            return true;
         }
     }
 }

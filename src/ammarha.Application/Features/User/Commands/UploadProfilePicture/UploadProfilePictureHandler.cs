@@ -35,6 +35,10 @@ namespace ammarha.Application.Features.User.Commands.UploadProfilePicture
             }
 
             var userId = _currentUserService.UserId;
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                return Result<string>.Failure(new List<Error> { new Error("Unauthorized", "User is not authorized.", ErrorType.Unauthorized) });
+            }
 
             var file = request.ProfilePicture;
 
