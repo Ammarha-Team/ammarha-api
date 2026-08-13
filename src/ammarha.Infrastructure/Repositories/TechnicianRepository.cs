@@ -2,6 +2,7 @@
 using ammarha.Application.Features.Admin.Queries.GetAllTechnicians;
 using ammarha.Application.Features.Admin.Queries.GetTechnicianDetails;
 using ammarha.Application.Features.Technicians.Queries.GetFeaturedTechnicians;
+using ammarha.Application.Features.Technicians.Queries.GetTechnicianProfile;
 using ammarha.Domain.Entities;
 using ammarha.Domain.Enums;
 using ammarha.Infrastructure.Persistence;
@@ -167,6 +168,54 @@ namespace ammarha.Infrastructure.Repositories
                 .ToListAsync();
 
             return technician;
+        }
+
+        public async Task<TechnicianProfileDto?> GetMyProfileAsync(string userId)
+        {
+            return await (
+                from technician in _context.Technicians
+
+                join user in _context.Users
+                    on technician.UserId equals user.Id
+
+                join profession in _context.Professions
+                    on technician.ProfessionId equals profession.Id
+
+                where technician.UserId == userId
+                      && !technician.IsDeleted
+
+                select new TechnicianProfileDto
+                {
+                    Id = technician.Id,
+                    FullName = user.FullName,
+                    ProfilePictureUrl = user.ProfilePictureUrl,
+                    Profession = profession.Name,
+                    Rating = technician.Rating,
+                    YearsOfExperience = technician.YearsOfExperience,
+                    Location = user.Location,
+                    PhoneNumber = user.PhoneNumber,
+                    Email = user.Email,
+                    Bio = technician.Bio,
+                    CompletedTasksCount = _context.ServiceRequests.Count(request =>
+                                            request.TechnicianId == technician.Id &&
+                                            request.Status == ServiceRequestStatus.Completed),
+
+                    Portfolio = technician.Portfolio
+                                    .Where(p => !p.IsDeleted)
+                                    .Select(p => new PortfolioItemDto
+                                    {
+                                        Id = p.Id,
+                                        ImageUrl = p.ImageUrl,
+                                        Title = p.Title,
+                                        Description = p.Description
+                                    })
+                                    .ToList()
+                }).FirstOrDefaultAsync();
+        }
+
+        public async Task<Technician?> GetByUserIdAsync(string userId)
+        {
+            return await _context.Technicians.FirstOrDefaultAsync(t => t.UserId == userId);
         }
     }
 }

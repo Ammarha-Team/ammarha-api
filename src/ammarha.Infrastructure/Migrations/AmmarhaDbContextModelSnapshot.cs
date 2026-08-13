@@ -570,6 +570,9 @@ namespace ammarha.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Bio")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -599,6 +602,41 @@ namespace ammarha.Infrastructure.Migrations
                     b.HasIndex("ProfessionId");
 
                     b.ToTable("Technicians", (string)null);
+                });
+
+            modelBuilder.Entity("ammarha.Domain.Entities.TechnicianPortfolio", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("TechnicianId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TechnicianId");
+
+                    b.ToTable("TechnicianPortfolios", (string)null);
                 });
 
             modelBuilder.Entity("ammarha.Infrastructure.Identity.ApplicationUser", b =>
@@ -834,7 +872,7 @@ namespace ammarha.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("ammarha.Domain.Entities.Technician", "Technician")
-                        .WithMany()
+                        .WithMany("ServiceRequests")
                         .HasForeignKey("TechnicianId")
                         .OnDelete(DeleteBehavior.Restrict);
 
@@ -865,6 +903,17 @@ namespace ammarha.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Profession");
+                });
+
+            modelBuilder.Entity("ammarha.Domain.Entities.TechnicianPortfolio", b =>
+                {
+                    b.HasOne("ammarha.Domain.Entities.Technician", "Technician")
+                        .WithMany("Portfolio")
+                        .HasForeignKey("TechnicianId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Technician");
                 });
 
             modelBuilder.Entity("ammarha.Infrastructure.Identity.ApplicationUser", b =>
@@ -917,6 +966,13 @@ namespace ammarha.Infrastructure.Migrations
                     b.Navigation("Images");
 
                     b.Navigation("Offers");
+                });
+
+            modelBuilder.Entity("ammarha.Domain.Entities.Technician", b =>
+                {
+                    b.Navigation("Portfolio");
+
+                    b.Navigation("ServiceRequests");
                 });
 #pragma warning restore 612, 618
         }
