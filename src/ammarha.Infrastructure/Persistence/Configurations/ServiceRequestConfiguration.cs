@@ -50,7 +50,7 @@ namespace ammarha.Infrastructure.Persistence.Configurations
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(x => x.Technician)
-                   .WithMany()
+                   .WithMany(x => x.ServiceRequests)
                    .HasForeignKey(x => x.TechnicianId)
                    .OnDelete(DeleteBehavior.Restrict);
 

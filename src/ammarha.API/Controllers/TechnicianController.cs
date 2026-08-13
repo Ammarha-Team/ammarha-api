@@ -1,5 +1,6 @@
 ﻿using ammarha.API.Common.Extensions;
 using ammarha.Application.Features.Technicians.Queries.GetFeaturedTechnicians;
+using ammarha.Application.Features.Technicians.Queries.GetTechnicianProfile;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,6 +15,10 @@ namespace ammarha.API.Controllers
         {
             _mediator = mediator;
         }
+
+        [HttpGet("me/profile")]
+        public async Task<IActionResult> GetMyProfile()
+            => (await _mediator.Send(new GetTechnicianProfileQuery())).ToApiResponse();
 
         [HttpGet("featured")]
         public async Task<IActionResult> GetFeaturedTechnicians()

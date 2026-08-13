@@ -9,5 +9,8 @@ namespace ammarha.Domain.Entities
         public Profession Profession { get; set; }
         public double Rating { get; set; } = 0;
         public int YearsOfExperience { get; set; }
+        public string? Bio { get; set; }
+        public List<TechnicianPortfolio> Portfolio { get; set; } = new();
+        public List<ServiceRequest> ServiceRequests { get; set; } = new();
     }
 }
