@@ -21,6 +21,7 @@ namespace ammarha.Infrastructure.Persistence
         public DbSet<Conversation> Conversations => Set<Conversation>();
         public DbSet<Message> Messages => Set<Message>();
         public DbSet<Offer> Offers => Set<Offer>();
+        public DbSet<TechnicianPortfolio> TechnicianPortfolios => Set<TechnicianPortfolio>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
