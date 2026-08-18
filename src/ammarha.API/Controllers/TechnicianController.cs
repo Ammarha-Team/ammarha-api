@@ -1,4 +1,5 @@
 ﻿using ammarha.API.Common.Extensions;
+using ammarha.Application.Features.Technicians.Commands.AddPortfolioImage;
 using ammarha.Application.Features.Technicians.Commands.UpdateTechnicianProfile;
 using ammarha.Application.Features.Technicians.Queries.GetFeaturedTechnicians;
 using ammarha.Application.Features.Technicians.Queries.GetTechnicianProfile;
@@ -31,6 +32,28 @@ namespace ammarha.API.Controllers
         [HttpPatch("me/profile")]
         public async Task<IActionResult> UpdateMyProfile([FromBody] UpdateTechnicianProfileCommand command)
             => (await _mediator.Send(command)).ToApiResponse();
-        
+
+        [Authorize(Roles = "Technician")]
+        [HttpPost("me/portfolio")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> AddPortfolioImage(IFormFile image,[FromForm] string? title,[FromForm] string? description)
+        {
+
+            await using var stream = new MemoryStream();
+
+            await image.CopyToAsync(stream);
+
+            var fileDto = new FileDto
+            {
+                Content = stream.ToArray(),
+                FileName = image.FileName,
+                ContentType = image.ContentType,
+                Title = title,
+                Description = description
+            };
+
+            return (await _mediator.Send(new AddPortfolioImageCommand(fileDto))).ToApiResponse();
+        }
+
     }
 }

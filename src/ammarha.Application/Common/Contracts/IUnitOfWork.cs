@@ -14,6 +14,7 @@ namespace ammarha.Application.Common.Contracts
         IRepository<Offer> OfferRepository { get; }
         IClientRepository ClientRepository { get; }
         IAdminRepository AdminRepository { get; }
+        ITechnicianPortfolioRepository TechnicianPortfolioRepository { get; }
 
         Task SaveAsync();
     }
